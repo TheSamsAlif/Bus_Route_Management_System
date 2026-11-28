@@ -2278,3 +2278,23 @@ body.light-mode .transit-scene-card {
   35%, 65% { opacity: 1; transform: scale(1) translateY(0); }
   75% { opacity: 0; transform: scale(0.85) translateY(-2px); }
 }
+
+@media (max-width: 480px) {
+  .fg-grid-2,
+  .helpline-grid {
+    grid-template-columns: 1fr;
+  }
+  .demo-access-btns,
+  .demo-btn-row {
+    grid-template-columns: 1fr;
+  }
+  .logo-sub {
+    display: none;
+  }
+  .nav-item {
+    padding: 6px 6px;
+  }
+  .nav-item span {
+    font-size: 9.5px;
+  }
+}
