@@ -47,9 +47,10 @@ router.put('/profile', auth, async (req, res) => {
 router.post('/verify-student', auth, async (req, res) => {
   try {
     const { institution, studentId, department, documentData, documentName } = req.body;
-    if (!institution || !studentId) {
-      return res.status(400).json({ success: false, message: 'শিক্ষা প্রতিষ্ঠানের নাম ও স্টুডেন্ট আইডি প্রদান করুন' });
+    if (!institution) {
+      return res.status(400).json({ success: false, message: 'শিক্ষা প্রতিষ্ঠানের নাম প্রদান করুন' });
     }
+    const finalStudentId = studentId || ('STU-' + Math.floor(100000 + Math.random() * 900000));
     const db = getDb();
     const idx = db.users.findIndex(u => u._id === req.user.id);
     if (idx === -1) return res.status(404).json({ success: false, message: 'User not found' });
@@ -58,7 +59,7 @@ router.post('/verify-student', auth, async (req, res) => {
       userType: 'student',
       isStudent: true,
       institution,
-      studentId,
+      studentId: finalStudentId,
       department: department || '',
       documentData: documentData || '',
       documentName: documentName || (documentData ? 'student_id_proof.png' : 'verified_doc.pdf'),

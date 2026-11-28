@@ -3,7 +3,7 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { User, getDb } = require('../../database/mockDb');
-const JWT_SECRET = 'gontoboddh_bd_secret_2024';
+const JWT_SECRET = process.env.JWT_SECRET || 'gontoboddh_bd_secret_2024';
 
 router.post('/register', async (req, res) => {
   try {
