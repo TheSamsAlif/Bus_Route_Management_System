@@ -1164,36 +1164,158 @@ async function fetchNotifications() {
   } catch (e) {}
 }
 
+function renderRoleCartoonBanner(role) {
+  if (role === 'admin') {
+    return `
+    <div class="role-hero-banner admin">
+      <div class="role-hero-copy">
+        <span class="pass-seal" style="background:var(--warn-soft);color:var(--warn);margin-bottom:8px;display:inline-block">অ্যাডমিন কন্ট্রোল সেন্টার</span>
+        <h2>গন্তব্য BD ফ্লিট ও রুট মনিটর</h2>
+        <p>রুট, বাস, ট্রাফিক আপডেট এবং জরুরি বিজ্ঞপ্তি রিয়েলটাইমে পরিচালনা করুন</p>
+      </div>
+      <svg class="role-hero-svg" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="36" r="24" stroke="#f59e0b" stroke-width="1.5" opacity="0.35" class="anim-radar-ring"/>
+        <circle cx="155" cy="36" r="14" stroke="#f59e0b" stroke-width="1.5" opacity="0.5" class="anim-radar-ring" style="animation-delay:0.8s"/>
+        <circle cx="155" cy="36" r="5" fill="#f59e0b"/>
+        <line x1="18" y1="84" x2="188" y2="84" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8" class="anim-road-dash"/>
+        <g class="anim-mini-bus">
+          <rect x="28" y="48" width="76" height="28" rx="7" fill="#f59e0b"/>
+          <rect x="34" y="54" width="14" height="10" rx="2" fill="#fef3c7"/>
+          <rect x="52" y="54" width="14" height="10" rx="2" fill="#fef3c7"/>
+          <rect x="70" y="54" width="24" height="10" rx="2" fill="#fde68a"/>
+          <circle cx="44" cy="77" r="6" fill="#0f172a" class="anim-wheel"/>
+          <circle cx="86" cy="77" r="6" fill="#0f172a" class="anim-wheel"/>
+        </g>
+        <g class="anim-float-slow">
+          <rect x="118" y="54" width="54" height="22" rx="6" fill="#10b981"/>
+          <rect x="124" y="59" width="12" height="8" rx="2" fill="#e0f2fe"/>
+          <rect x="140" y="59" width="22" height="8" rx="2" fill="#bae6fd"/>
+          <circle cx="130" cy="77" r="5" fill="#0f172a"/>
+          <circle cx="158" cy="77" r="5" fill="#0f172a"/>
+        </g>
+      </svg>
+    </div>`;
+  }
+
+  if (role === 'student') {
+    return `
+    <div class="role-hero-banner student">
+      <div class="role-hero-copy">
+        <span class="doc-verified-badge" style="margin-bottom:8px"><i class="fas fa-graduation-cap"></i> ৫০% হাফ পাস সক্রিয়</span>
+        <h2>শুভ যাত্রা, ${user?.name || user?.username}!</h2>
+        <p>${user?.institution || 'শিক্ষাপ্রতিষ্ঠান'} • আপনার ডিজিটাল স্টুডেন্ট পাস ও সাশ্রয় ট্র্যাকার</p>
+      </div>
+      <svg class="role-hero-svg" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="12" y1="86" x2="188" y2="86" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8" class="anim-road-dash"/>
+        <!-- Cartoon Student with Graduation Cap & Half Pass -->
+        <g class="anim-person-1">
+          <rect x="26" y="54" width="8" height="14" rx="3" fill="#f59e0b"/>
+          <rect x="33" y="70" width="4" height="14" rx="2" fill="#1e293b"/>
+          <rect x="39" y="70" width="4" height="14" rx="2" fill="#1e293b"/>
+          <rect x="31" y="52" width="14" height="20" rx="5" fill="#10b981"/>
+          <g class="anim-wave-arm">
+            <rect x="44" y="46" width="4" height="12" rx="2" fill="#fcd34d" transform="rotate(24 44 54)"/>
+          </g>
+          <circle cx="38" cy="43" r="7" fill="#fcd34d"/>
+          <polygon points="28,37 38,32 48,37 38,41" fill="#0f172a"/>
+        </g>
+        <!-- Student Bus -->
+        <g class="anim-mini-bus">
+          <rect x="74" y="42" width="104" height="36" rx="9" fill="#10b981"/>
+          <rect x="74" y="64" width="104" height="5" fill="#ef4444"/>
+          <rect x="82" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+          <rect x="104" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+          <rect x="126" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+          <rect x="148" y="48" width="22" height="13" rx="3" fill="#bae6fd"/>
+          <rect x="84" y="30" width="42" height="12" rx="6" fill="#0f172a"/>
+          <text x="105" y="39" text-anchor="middle" fill="#34d399" font-size="7" font-weight="bold">50% OFF</text>
+          <circle cx="96" cy="79" r="7" fill="#0f172a" class="anim-wheel"/>
+          <circle cx="156" cy="79" r="7" fill="#0f172a" class="anim-wheel"/>
+        </g>
+      </svg>
+    </div>`;
+  }
+
+  return `
+  <div class="role-hero-banner user">
+    <div class="role-hero-copy">
+      <span class="pass-seal regular" style="margin-bottom:8px;display:inline-block">নিয়মিত যাত্রী ড্যাশবোর্ড</span>
+      <h2>সহজ ও নিরাপদ বাস যাত্রা, ${user?.name || user?.username}</h2>
+      <p>রুট খুঁজুন, স্টপেজের লাইভ বাস দেখুন এবং প্রতিদিনের যাতায়াত ট্র্যাক করুন</p>
+    </div>
+    <svg class="role-hero-svg" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="86" x2="188" y2="86" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8" class="anim-road-dash"/>
+      <g class="anim-person-2">
+        <rect x="30" y="70" width="4" height="14" rx="2" fill="#334155"/>
+        <rect x="36" y="70" width="4" height="14" rx="2" fill="#334155"/>
+        <rect x="28" y="52" width="14" height="20" rx="5" fill="#0ea5e9"/>
+        <circle cx="35" cy="44" r="6.5" fill="#fcd34d"/>
+        <rect x="43" y="61" width="7" height="9" rx="2" fill="#f59e0b"/>
+      </g>
+      <g class="anim-mini-bus">
+        <rect x="74" y="42" width="104" height="36" rx="9" fill="#0ea5e9"/>
+        <rect x="74" y="64" width="104" height="5" fill="#10b981"/>
+        <rect x="82" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="104" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="126" y="48" width="18" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="148" y="48" width="22" height="13" rx="3" fill="#bae6fd"/>
+        <circle cx="96" cy="79" r="7" fill="#0f172a" class="anim-wheel"/>
+        <circle cx="156" cy="79" r="7" fill="#0f172a" class="anim-wheel"/>
+      </g>
+    </svg>
+  </div>`;
+}
+
+window.showRegularPassModal = function() {
+  showModal(`
+  <div style="text-align:center">
+    <span class="pass-seal regular" style="margin-bottom:12px;display:inline-block">ডিজিটাল যাত্রী ট্রানজিট কার্ড</span>
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${user?.name || user?.username || 'সম্মানিত যাত্রী'}</h2>
+    <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px">রেফারেন্স: PASS-${(user?.username || '1024').toUpperCase()}</p>
+    <div style="width:110px;height:110px;background:#fff;color:#0f172a;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+      <i class="fas fa-qrcode" style="font-size:84px"></i>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">ঢাকা সিটি ও আন্তঃজেলা সকল বাস সার্ভিসে প্রযোজ্য</p>
+    <button class="btn-primary" style="width:100%" onclick="el.modal.classList.remove('active')">বন্ধ করুন</button>
+  </div>`);
+};
+
+window.clearDashSearch = function() {
+  if ($('hero-from')) $('hero-from').value = '';
+  if ($('hero-to')) $('hero-to').value = '';
+  const box = $('dash-search-results');
+  if (box) box.innerHTML = '';
+};
+
 function showDashboard() {
+  if (user?.role === 'admin') {
+    el.main.innerHTML = `
+    <div class="page-enter">
+      ${renderRoleCartoonBanner('admin')}
+      <div id="admin-panel-root">অ্যাডমিন প্যানেল লোড হচ্ছে...</div>
+    </div>`;
+    renderAdminPanel();
+    return;
+  }
+
   const myF = routes.filter(r => favs.includes(r._id));
   const urgentNotifs = _cachedNotifs.filter(n => n.type === 'urgent');
   const complaints = getLocalComplaints();
   const trips = getUserTrips();
   const totalRegular = trips.reduce((acc, x) => acc + (x.regularFare || 0), 0);
+  const totalPaid = trips.reduce((acc, x) => acc + (x.paid || x.regularFare || 0), 0);
   const totalSaved = trips.reduce((acc, x) => acc + (x.saved || 0), 0);
+  const totalDist = trips.reduce((acc, x) => acc + (x.dist || 0), 0);
+  const isStu = Boolean(user?.isStudent);
 
   el.main.innerHTML = `
   <div class="page-enter">
-    <div class="dash-greeting-bar">
-      <div class="dash-user-info">
-        <div class="dash-av">${(user?.name || user?.username || 'U').charAt(0).toUpperCase()}</div>
-        <div>
-          <h2 style="font-size:19px;font-weight:800">স্বাগতম, ${user?.name || user?.username || 'যাত্রী'}</h2>
-          <p style="font-size:12.5px;color:var(--text-muted)">@${user?.username || ''} • ${user?.role === 'admin' ? 'সিস্টেম অ্যাডমিন' : (user?.isStudent ? 'ভেরিফাইড শিক্ষার্থী' : 'সাধারণ যাত্রী')}</p>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        ${user?.role === 'admin' ? `<button class="btn-secondary" onclick="showPage('admin')"><i class="fas fa-shield-alt"></i> অ্যাডমিন প্যানেল</button>` : ''}
-        <button class="btn-secondary" onclick="showPage('profile')"><i class="fas fa-id-card"></i> প্রোফাইল</button>
-      </div>
-    </div>
-
-    ${renderTransitCartoonScene()}
+    ${renderRoleCartoonBanner(isStu ? 'student' : 'user')}
 
     ${urgentNotifs.length ? `
     <div class="surface-card" style="border-color:var(--danger);margin-bottom:18px">
       <div style="font-size:13px;font-weight:700;color:var(--danger);margin-bottom:8px"><i class="fas fa-exclamation-triangle"></i> জরুরি নোটিফিকেশন</div>
-      ${urgentNotifs.map(n => `<div style="padding:6px 0;border-top:1px solid var(--border)"><strong>${n.title}</strong><p style="font-size:12.5px;color:var(--text-muted)">${n.message}</p></div>`).join('')}
+      ${urgentNotifs.slice(0, 3).map(n => `<div style="padding:6px 0;border-top:1px solid var(--border)"><strong>${n.title}</strong><p style="font-size:12.5px;color:var(--text-muted)">${n.message}</p></div>`).join('')}
     </div>` : ''}
 
     <!-- Quick Search inside Dashboard -->
@@ -1210,13 +1332,13 @@ function showDashboard() {
         </div>
         <button class="btn-primary" onclick="executeLandingSearch()"><i class="fas fa-search"></i> <span>খুঁজুন</span></button>
       </div>
-      <div class="routes-grid" id="dash-search-results" style="margin-top:14px"></div>
+      <div class="routes-grid" id="dash-search-results"></div>
     </div>
 
     <div class="dash-grid">
       <div class="dash-col">
         <!-- Digital Transit Pass -->
-        ${user?.isStudent ? `
+        ${isStu ? `
         <div class="transit-pass-card student">
           <div class="pass-header">
             <div>
@@ -1253,7 +1375,7 @@ function showDashboard() {
               <div style="font-size:16px;font-weight:700">${user?.name || user?.username}</div>
               <div style="font-size:12.5px;color:var(--text-muted)">রেফারেন্স: <strong>PASS-${(user?.username || '1024').toUpperCase()}</strong></div>
             </div>
-            <div class="pass-qr-box"><i class="fas fa-qrcode"></i></div>
+            <div class="pass-qr-box" onclick="showRegularPassModal()" title="বড় করে দেখুন"><i class="fas fa-qrcode"></i></div>
           </div>
           <div class="pass-footer">
             <span>শিক্ষার্থী? ৫০% হাফ পাস নিন</span>
@@ -1261,23 +1383,23 @@ function showDashboard() {
           </div>
         </div>`}
 
-        <!-- Daily Commutes & Real Trip Savings Tracker -->
+        <!-- Daily Commutes & Role-Specific Trip Tracker -->
         <div class="surface-card">
           <div class="section-header">
-            <h3><i class="fas fa-route" style="color:var(--accent)"></i> নিয়মিত রুট ও ট্রিপ লগার</h3>
+            <h3><i class="fas fa-route" style="color:var(--accent)"></i> ${isStu ? 'নিয়মিত রুট ও হাফ পাস সাশ্রয়' : 'নিয়মিত রুট ও ভ্রমণ খরচ'}</h3>
             ${trips.length ? `<button class="link-btn" onclick="clearUserTrips()" style="color:var(--text-dim);font-size:12px">রিসেট</button>` : ''}
           </div>
           <div class="commute-card" onclick="setLandingSearch('মিরপুর ১০','মতিঝিল')">
             <div>
               <div style="font-weight:700;font-size:13.5px">মিরপুর ১০ ⇄ মতিঝিল</div>
-              <div style="font-size:12px;color:var(--text-muted)">১৫ কি.মি • সাধারণ ৳৩৭ | হাফ পাস ৳১৯</div>
+              <div style="font-size:12px;color:var(--text-muted)">১৫ কি.মি • ${isStu ? 'হাফ পাস ৳১৯ (সাধারণ ৳৩৭)' : 'ভাড়া ৳৩৭'}</div>
             </div>
             <button class="btn-secondary" style="height:32px;font-size:11.5px" onclick="event.stopPropagation();logCommuteTrip('মিরপুর ১০','মতিঝিল',15,37)">+ ট্রিপ লগ</button>
           </div>
           <div class="commute-card" onclick="setLandingSearch('উত্তরা','ফার্মগেট')">
             <div>
               <div style="font-weight:700;font-size:13.5px">উত্তরা ⇄ ফার্মগেট</div>
-              <div style="font-size:12px;color:var(--text-muted)">১৮ কি.মি • সাধারণ ৳৪৪ | হাফ পাস ৳২২</div>
+              <div style="font-size:12px;color:var(--text-muted)">১৮ কি.মি • ${isStu ? 'হাফ পাস ৳২২ (সাধারণ ৳৪৪)' : 'ভাড়া ৳৪৪'}</div>
             </div>
             <button class="btn-secondary" style="height:32px;font-size:11.5px" onclick="event.stopPropagation();logCommuteTrip('উত্তরা','ফার্মগেট',18,44)">+ ট্রিপ লগ</button>
           </div>
@@ -1287,18 +1409,36 @@ function showDashboard() {
               <div class="val">${trips.length}টি</div>
               <div class="lbl">লগকৃত ট্রিপ</div>
             </div>
+            ${isStu ? `
             <div class="mini-stat" style="text-align:center">
               <div class="val" style="color:var(--warn)">৳${totalRegular}</div>
-              <div class="lbl">নিয়মিত ভাড়া</div>
+              <div class="lbl">সাধারণ ভাড়া</div>
             </div>
             <div class="mini-stat" style="text-align:center">
               <div class="val" style="color:var(--accent)">৳${totalSaved}</div>
               <div class="lbl">হাফ পাস সাশ্রয়</div>
+            </div>` : `
+            <div class="mini-stat" style="text-align:center">
+              <div class="val" style="color:var(--accent-2)">${totalDist} কি.মি</div>
+              <div class="lbl">মোট দূরত্ব</div>
             </div>
+            <div class="mini-stat" style="text-align:center">
+              <div class="val" style="color:var(--accent)">৳${totalPaid}</div>
+              <div class="lbl">মোট খরচ</div>
+            </div>`}
           </div>
         </div>
 
-        <!-- Popular Routes -->
+        ${myF.length ? `
+        <div class="surface-card">
+          <div class="section-header">
+            <h3><i class="fas fa-heart" style="color:var(--danger)"></i> পছন্দের রুট (${myF.length})</h3>
+            <button class="link-btn" onclick="showPage('favorites')">সব দেখুন <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            ${myF.slice(0, 3).map(renderRouteCardHtml).join('')}
+          </div>
+        </div>` : `
         <div class="surface-card">
           <div class="section-header">
             <h3>জনপ্রিয় রুটসমূহ</h3>
@@ -1307,7 +1447,7 @@ function showDashboard() {
           <div style="display:flex;flex-direction:column;gap:10px">
             ${routes.slice(0, 4).map(renderRouteCardHtml).join('')}
           </div>
-        </div>
+        </div>`}
       </div>
 
       <div class="dash-col">
@@ -2167,25 +2307,31 @@ window.addAnnouncement = async function(e) {
 async function renderAdminPanel() {
   const root = $('admin-panel-root');
   if (!root) return;
+  const tk = localStorage.getItem('gbd_token');
+  let dashStats = { totalUsers: 0, topRoutes: [], recentUsers: [] };
+
   try {
-    const tk = localStorage.getItem('gbd_token');
-    const r = await fetch(`${API}/admin/notifications`, { headers: { Authorization: `Bearer ${tk}` } });
-    const d = await r.json();
-    if (d.success) _adminNotifs = d.notifications;
+    const [notifRes, dashRes] = await Promise.all([
+      fetch(`${API}/admin/notifications`, { headers: { Authorization: `Bearer ${tk}` } }),
+      fetch(`${API}/admin/dashboard`, { headers: { Authorization: `Bearer ${tk}` } })
+    ]);
+    const notifData = await notifRes.json();
+    const dashData = await dashRes.json();
+    if (notifData.success) _adminNotifs = notifData.notifications;
+    if (dashData.success && dashData.stats) dashStats = dashData.stats;
   } catch (e) { _adminNotifs = []; }
 
   root.innerHTML = `
-  <div class="section-header"><h2>অ্যাডমিন কন্ট্রোল প্যানেল</h2></div>
   <div class="panel-stat-grid">
     <div class="panel-stat"><div class="num">${routes.length}</div><div class="lbl">মোট রুট</div></div>
     <div class="panel-stat"><div class="num">${buses.length}</div><div class="lbl">মোট বাস</div></div>
-    <div class="panel-stat"><div class="num">${operators.length}</div><div class="lbl">অপারেটর</div></div>
-    <div class="panel-stat"><div class="num">${anns.length}</div><div class="lbl">বিজ্ঞপ্তি</div></div>
+    <div class="panel-stat"><div class="num">${dashStats.totalUsers || 0}</div><div class="lbl">নিবন্ধিত ইউজার</div></div>
+    <div class="panel-stat"><div class="num">${_adminNotifs.length}</div><div class="lbl">নোটিফিকেশন</div></div>
   </div>
   <div class="dash-grid">
     <div class="dash-col">
       <div class="panel-glass">
-        <h3>জরুরি নোটিফিকেশন পাঠান</h3>
+        <h3><i class="fas fa-bullhorn" style="color:var(--warn)"></i> জরুরি নোটিফিকেশন পাঠান</h3>
         <form onsubmit="sendNotification(event)">
           <input class="panel-input" name="title" placeholder="শিরোনাম">
           <textarea class="panel-input" name="message" placeholder="বার্তা লিখুন" required style="height:70px;padding:10px 12px;resize:none"></textarea>
@@ -2193,7 +2339,7 @@ async function renderAdminPanel() {
         </form>
       </div>
       <div class="panel-glass">
-        <h3>নতুন রুট যোগ করুন</h3>
+        <h3><i class="fas fa-plus-circle" style="color:var(--accent)"></i> নতুন রুট যোগ করুন</h3>
         <form onsubmit="addRoute(event)">
           <input class="panel-input" name="name" placeholder="রুটের নাম" required>
           <div class="fg-grid-2">
@@ -2207,10 +2353,18 @@ async function renderAdminPanel() {
           <button class="panel-btn" type="submit">রুট যোগ করুন</button>
         </form>
       </div>
+      <div class="panel-glass">
+        <h3><i class="fas fa-fire" style="color:var(--danger)"></i> সর্বাধিক খোঁজা রুট</h3>
+        ${(dashStats.topRoutes || []).length ? dashStats.topRoutes.map(rt => `
+          <div class="admin-list-row">
+            <span><strong>${rt.name}</strong> (${rt.from} → ${rt.to})</span>
+            <span class="route-badge ${rt.category}">${rt.searchCount || 0} বার</span>
+          </div>`).join('') : '<div style="color:var(--text-dim);font-size:12.5px">তথ্য নেই</div>'}
+      </div>
     </div>
     <div class="dash-col">
       <div class="panel-glass">
-        <h3>নতুন বাস যোগ করুন</h3>
+        <h3><i class="fas fa-bus" style="color:var(--accent-2)"></i> নতুন বাস যোগ করুন</h3>
         <form onsubmit="addBus(event)">
           <input class="panel-input" name="name" placeholder="বাসের নাম" required>
           <input class="panel-input" name="operator" placeholder="অপারেটর">
@@ -2222,7 +2376,15 @@ async function renderAdminPanel() {
         </form>
       </div>
       <div class="panel-glass">
-        <h3>পাঠানো নোটিফিকেশন</h3>
+        <h3><i class="fas fa-users" style="color:var(--accent)"></i> সাম্প্রতিক নিবন্ধিত ইউজার</h3>
+        ${(dashStats.recentUsers || []).length ? dashStats.recentUsers.map(u => `
+          <div class="admin-list-row">
+            <div><strong>${u.name || u.username}</strong> <span style="color:var(--text-dim);font-size:11.5px">@${u.username}</span></div>
+            <span class="pass-seal ${u.isStudent ? '' : 'regular'}" style="font-size:10.5px">${u.role === 'admin' ? 'ADMIN' : (u.isStudent ? 'শিক্ষার্থী' : 'যাত্রী')}</span>
+          </div>`).join('') : '<div style="color:var(--text-dim);font-size:12.5px">কোনো ইউজার নেই</div>'}
+      </div>
+      <div class="panel-glass">
+        <h3><i class="fas fa-bell" style="color:var(--warn)"></i> পাঠানো নোটিফিকেশন</h3>
         <div>${_adminNotifs.length ? _adminNotifs.map(n => `
           <div class="notif-item">
             <div><div class="notif-title">${n.title || 'বিজ্ঞপ্তি'}</div><div class="notif-msg">${n.message}</div></div>

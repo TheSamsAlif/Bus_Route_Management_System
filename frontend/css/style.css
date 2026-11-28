@@ -2298,3 +2298,83 @@ body.light-mode .transit-scene-card {
     font-size: 9.5px;
   }
 }
+
+/* ================= ROLE-SPECIFIC DASHBOARD BANNERS & CARDS ================= */
+.role-hero-banner {
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.role-hero-banner.student {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.1) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.role-hero-banner.user {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(99, 102, 241, 0.08) 100%);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.role-hero-banner.admin {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(239, 68, 68, 0.08) 100%);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+.role-hero-copy h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.role-hero-copy p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.role-hero-svg {
+  width: 175px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .role-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .role-hero-svg {
+    width: 150px;
+    align-self: flex-end;
+  }
+}
+
+.admin-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.admin-list-row:last-child {
+  border-bottom: none;
+}
+
+.anim-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}

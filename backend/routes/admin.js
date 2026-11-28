@@ -223,7 +223,12 @@ router.delete('/notifications/:id', adminAuth, async (req, res) => {
   try {
     const db = getDb();
     const idx = db.notifications.findIndex(n => n._id === req.params.id);
-    if (idx > -1) db.notifications.splice(idx, 1);
+    if (idx > -1) {
+      const removed = db.notifications[idx];
+      db.notifications.splice(idx, 1);
+      const annIdx = db.announcements.findIndex(a => a.title === removed.title && a.message === removed.message);
+      if (annIdx > -1) db.announcements.splice(annIdx, 1);
+    }
     res.json({ success: true, message: 'Deleted' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
