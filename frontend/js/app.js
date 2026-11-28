@@ -674,7 +674,7 @@ function showLanding() {
   const isPeak = (hour >= 8 && hour <= 10) || (hour >= 17 && hour <= 20);
 
   el.main.innerHTML = `
-  <div class="portal-wrapper">
+  <div class="portal-wrapper page-enter">
     ${renderTransitCartoonScene()}
 
     <section class="hero-split" id="search-anchor">
@@ -1018,7 +1018,13 @@ window.calcLandingFare = async function() {
     });
     const d = await r.json();
     if (d.success) {
-      if ($('calc-preview-price')) $('calc-preview-price').textContent = `৳${d.fare}`;
+      const priceEl = $('calc-preview-price');
+      if (priceEl) {
+        priceEl.textContent = `৳${d.fare}`;
+        priceEl.classList.remove('fare-pop');
+        void priceEl.offsetWidth;
+        priceEl.classList.add('fare-pop');
+      }
       if ($('calc-preview-rate')) $('calc-preview-rate').textContent = `৳${d.breakdown.baseRate}`;
       if ($('calc-preview-dist-charge')) $('calc-preview-dist-charge').textContent = `৳${d.breakdown.distanceCharge}`;
       if ($('calc-peak-status')) {
@@ -1113,7 +1119,7 @@ function showDashboard() {
   const totalSaved = trips.reduce((acc, x) => acc + (x.saved || 0), 0);
 
   el.main.innerHTML = `
-  <div>
+  <div class="page-enter">
     <div class="dash-greeting-bar">
       <div class="dash-user-info">
         <div class="dash-av">${(user?.name || user?.username || 'U').charAt(0).toUpperCase()}</div>
@@ -1127,6 +1133,8 @@ function showDashboard() {
         <button class="btn-secondary" onclick="showPage('profile')"><i class="fas fa-id-card"></i> প্রোফাইল</button>
       </div>
     </div>
+
+    ${renderTransitCartoonScene()}
 
     ${urgentNotifs.length ? `
     <div class="surface-card" style="border-color:var(--danger);margin-bottom:18px">
@@ -1716,7 +1724,14 @@ async function toggleFav(id, btn) {
         showToast('পছন্দ তালিকা থেকে সরানো হয়েছে', 'info');
       } else {
         favs.push(id);
-        if (btn) { btn.style.color = 'var(--danger)'; const ico = btn.querySelector('i'); if (ico) ico.className = 'fas fa-heart'; }
+        if (btn) {
+          btn.style.color = 'var(--danger)';
+          const ico = btn.querySelector('i');
+          if (ico) ico.className = 'fas fa-heart';
+          btn.classList.remove('fav-pop');
+          void btn.offsetWidth;
+          btn.classList.add('fav-pop');
+        }
         showToast('পছন্দ তালিকায় যুক্ত হয়েছে', 'success');
       }
     }
@@ -1749,8 +1764,24 @@ function showPage(page) {
   if (page === 'routes') {
     _routesPageCat = 'all';
     html = `
-    <div class="section-header">
-      <h2>সকল বাস রুট (${routes.length})</h2>
+    <div class="page-hero-banner">
+      <div>
+        <h2>সকল বাস রুট (${routes.length})</h2>
+        <p>ঢাকা সিটি ও সারা দেশের রুট, স্টপেজ ও ট্রাফিক অবস্থা খুঁজুন</p>
+      </div>
+      <svg class="page-hero-svg" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 52 C55 18, 125 18, 162 52" stroke="#10b981" stroke-width="3" stroke-dasharray="6 6" class="anim-road-dash"/>
+        <circle cx="18" cy="52" r="7" fill="#10b981"/>
+        <circle cx="162" cy="52" r="7" fill="#ef4444"/>
+        <g class="anim-mini-bus">
+          <rect x="70" y="22" width="40" height="20" rx="5" fill="#10b981"/>
+          <rect x="74" y="26" width="10" height="8" rx="2" fill="#e0f2fe"/>
+          <rect x="87" y="26" width="10" height="8" rx="2" fill="#e0f2fe"/>
+          <rect x="100" y="26" width="7" height="8" rx="2" fill="#bae6fd"/>
+          <circle cx="79" cy="43" r="4" fill="#0f172a"/>
+          <circle cx="101" cy="43" r="4" fill="#0f172a"/>
+        </g>
+      </svg>
     </div>
     <div class="surface-card" style="margin-bottom:16px">
       <div class="fg-grid-2" style="margin-bottom:12px">
@@ -1776,8 +1807,24 @@ function showPage(page) {
     _busesPageType = 'all';
     const busTypes = [...new Set(buses.map(b => b.type))];
     html = `
-    <div class="section-header">
-      <h2>সকল বাস সার্ভিস (${buses.length})</h2>
+    <div class="page-hero-banner">
+      <div>
+        <h2>সকল বাস সার্ভিস (${buses.length})</h2>
+        <p>এসি, নন-এসি ও স্লিপার কোচসহ সকল পরিবহন অপারেটর</p>
+      </div>
+      <svg class="page-hero-svg" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="60" x2="172" y2="60" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8" class="anim-road-dash"/>
+        <g class="anim-mini-bus">
+          <rect x="34" y="18" width="108" height="38" rx="8" fill="#0ea5e9"/>
+          <rect x="34" y="42" width="108" height="5" fill="#f59e0b"/>
+          <rect x="42" y="24" width="18" height="14" rx="3" fill="#e0f2fe"/>
+          <rect x="64" y="24" width="18" height="14" rx="3" fill="#e0f2fe"/>
+          <rect x="86" y="24" width="18" height="14" rx="3" fill="#e0f2fe"/>
+          <rect x="110" y="24" width="24" height="15" rx="3" fill="#bae6fd"/>
+          <circle cx="56" cy="57" r="7" fill="#0f172a" class="anim-wheel"/>
+          <circle cx="118" cy="57" r="7" fill="#0f172a" class="anim-wheel"/>
+        </g>
+      </svg>
     </div>
     <div class="surface-card" style="margin-bottom:16px">
       <div class="input-wrap" style="margin-bottom:12px">
@@ -1792,7 +1839,17 @@ function showPage(page) {
     <div class="bus-grid" id="all-buses"></div>`;
   } else if (page === 'calculator') {
     html = `
-    <div class="section-header"><h2>বিস্তারিত ভাড়া ক্যালকুলেটর</h2></div>
+    <div class="page-hero-banner">
+      <div>
+        <h2>বিস্তারিত ভাড়া ক্যালকুলেটর</h2>
+        <p>বিআরটিএ নীতিমালা অনুযায়ী সঠিক ভাড়া ও ৫০% হাফ পাস হিসেব</p>
+      </div>
+      <svg class="page-hero-svg" viewBox="0 0 160 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="12" width="72" height="52" rx="10" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="2"/>
+        <circle cx="80" cy="38" r="16" fill="#10b981" opacity="0.25" class="anim-radar-ring"/>
+        <text x="80" y="44" text-anchor="middle" fill="#10b981" font-size="22" font-weight="bold">৳</text>
+      </svg>
+    </div>
     <div class="surface-card">
       <div class="fg">
         <label>দূরত্ব (কিলোমিটার)</label>
@@ -1878,7 +1935,7 @@ function showPage(page) {
     setTimeout(() => renderAdminPanel(), 50);
   }
 
-  el.main.innerHTML = html;
+  el.main.innerHTML = `<div class="page-enter">${html}</div>`;
 
   if (page === 'routes') applyRouteFilters();
   if (page === 'buses') applyBusFilters();
