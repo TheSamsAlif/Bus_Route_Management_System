@@ -137,14 +137,40 @@ function bindToggles() {
     showToast(_lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English', 'info', 2000);
   });
 
-  $('notif-btn')?.addEventListener('click', () => {
-    const list = anns.length ? anns.map(a =>
-      `<div style="padding:12px 0;border-bottom:1px solid var(--border)">
-        <div style="font-weight:700;font-size:13.5px;color:var(--text)">${a.title}</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:3px">${a.message}</div>
-        <div style="font-size:11px;color:var(--text-dim);margin-top:4px">${new Date(a.createdAt).toLocaleDateString('bn-BD')}</div>
-      </div>`).join('') : '<div style="color:var(--text-muted);text-align:center;padding:24px">কোনো বিজ্ঞপ্তি নেই</div>';
-    showModal(`<div class="detail-card"><h3 style="margin-bottom:10px;font-size:16px"><i class="fas fa-bell" style="color:var(--accent)"></i> বিজ্ঞপ্তি (${anns.length})</h3>${list}</div>`);
+  $('notif-btn')?.addEventListener('click', async () => {
+    await Promise.all([fetchAnns(), fetchNotifications()]);
+    const allItems = [];
+    const seenKeys = new Set();
+
+    [..._cachedNotifs, ...anns].forEach(item => {
+      const key = `${item.title || ''}::${item.message || ''}`;
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        allItems.push(item);
+      }
+    });
+
+    allItems.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+    // Mark all currently loaded notifications as seen
+    const seenIds = getSeenNotifIds();
+    allItems.forEach(x => { if (x._id && !seenIds.includes(x._id)) seenIds.push(x._id); });
+    localStorage.setItem('gbd_seen_notifs', JSON.stringify(seenIds.slice(-100)));
+    updateNotifBadge();
+
+    const list = allItems.length ? allItems.map(a => {
+      const isUrgent = a.type === 'urgent' || a.type === 'emergency';
+      return `<div style="padding:12px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-weight:700;font-size:13.5px;color:var(--text)">${a.title || 'বিজ্ঞপ্তি'}</div>
+          ${isUrgent ? `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--danger-soft);color:var(--danger)">জরুরি</span>` : ''}
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px">${a.message}</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:4px">${a.createdAt ? new Date(a.createdAt).toLocaleDateString('bn-BD', { hour: '2-digit', minute: '2-digit' }) : ''}</div>
+      </div>`;
+    }).join('') : '<div style="color:var(--text-muted);text-align:center;padding:24px">কোনো বিজ্ঞপ্তি বা নোটিফিকেশন নেই</div>';
+
+    showModal(`<div class="detail-card"><h3 style="margin-bottom:10px;font-size:16px"><i class="fas fa-bell" style="color:var(--accent)"></i> বিজ্ঞপ্তি ও আপডেট (${allItems.length})</h3>${list}</div>`);
   });
 }
 
@@ -314,6 +340,8 @@ function showAuthReg() {
 async function loadAll() {
   await Promise.all([fetchRoutes(), fetchBuses(), fetchAnns(), fetchOperators()]);
   await checkAuth();
+  if (user) await fetchNotifications();
+  updateNotifBadge();
   showPage('home');
 }
 
@@ -380,14 +408,30 @@ async function fetchBuses() {
   } catch (e) {}
 }
 
+function getSeenNotifIds() {
+  try { return JSON.parse(localStorage.getItem('gbd_seen_notifs') || '[]'); }
+  catch (e) { return []; }
+}
+
+function updateNotifBadge() {
+  const badge = qs('.notification-badge');
+  if (!badge) return;
+  const seen = new Set(getSeenNotifIds());
+  const combinedIds = new Set();
+  [...anns, ..._cachedNotifs].forEach(x => { if (x?._id) combinedIds.add(x._id); });
+  let unread = 0;
+  combinedIds.forEach(id => { if (!seen.has(id)) unread++; });
+  badge.textContent = unread;
+  badge.classList.toggle('empty', unread === 0);
+}
+
 async function fetchAnns() {
   try {
     const r = await fetch(`${API}/announcements`);
     const d = await r.json();
     if (d.success) {
       anns = d.announcements;
-      const badge = qs('.notification-badge');
-      if (badge) badge.textContent = anns.length;
+      updateNotifBadge();
     }
   } catch (e) {}
 }
@@ -491,12 +535,16 @@ function renderTransitCartoonScene() {
       <circle cx="820" cy="46" r="24" fill="#fbbf24" opacity="0.85"/>
       <circle cx="820" cy="46" r="36" fill="#fbbf24" opacity="0.18"/>
 
-      <!-- Drifting Cartoon Clouds -->
+      <!-- Drifting Cartoon Clouds & Flying Birds -->
       <g class="anim-cloud-1" opacity="0.65">
         <path d="M120 50 C120 38 134 32 145 37 C151 25 170 25 176 37 C188 35 198 44 196 54 L120 54 Z" fill="#94a3b8"/>
       </g>
       <g class="anim-cloud-2" opacity="0.5">
         <path d="M560 40 C560 30 572 25 581 29 C586 19 603 19 608 29 C618 27 626 35 624 44 L560 44 Z" fill="#94a3b8"/>
+      </g>
+      <g class="anim-bird" opacity="0.7" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" fill="none">
+        <path d="M290 36 Q295 30 300 36 Q305 30 310 36"/>
+        <path d="M318 46 Q322 41 326 46 Q330 41 334 46"/>
       </g>
 
       <!-- Dhaka City Skyline Silhouette -->
@@ -564,6 +612,12 @@ function renderTransitCartoonScene() {
         <path d="M484 111 C484 103 500 103 500 111 C496 108 488 108 484 111 Z" fill="#1e293b"/>
         <!-- Smile -->
         <path d="M489 114 Q492 117 495 114" stroke="#1e293b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Speech Bubble over Student -->
+      <g class="anim-bubble-pop">
+        <rect x="462" y="70" width="66" height="20" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+        <text x="495" y="83" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="bold" font-family="sans-serif">বাস আসছে!</text>
       </g>
 
       <!-- Cartoon Person 2: Commuter Lady -->
@@ -1750,9 +1804,6 @@ function showPage(page) {
   if (page === 'home') {
     if (user) {
       showDashboard();
-      setTimeout(() => fetchNotifications().then(() => {
-        if (_cachedNotifs.some(n => n.type === 'urgent')) showDashboard();
-      }).catch(() => {}), 100);
     } else {
       showLanding();
     }
@@ -2197,6 +2248,9 @@ window.sendNotification = async function(e) {
       showToast('নোটিফিকেশন পাঠানো হয়েছে', 'success');
       e.target.reset();
       _adminNotifs.unshift(d.notification);
+      _cachedNotifs.unshift(d.notification);
+      fetchAnns();
+      updateNotifBadge();
       renderAdminPanel();
     }
   } catch (e) { showToast('নেটওয়ার্ক ত্রুটি', 'error'); }
@@ -2209,6 +2263,8 @@ window.deleteNotification = async function(id) {
     const d = await r.json();
     if (d.success) {
       _adminNotifs = _adminNotifs.filter(n => n._id !== id);
+      _cachedNotifs = _cachedNotifs.filter(n => n._id !== id);
+      updateNotifBadge();
       renderAdminPanel();
       showToast('নোটিফিকেশন ডিলিট হয়েছে', 'info');
     }

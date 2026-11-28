@@ -2250,3 +2250,31 @@ body.light-mode .transit-scene-card {
     transition-duration: 0.01ms !important;
   }
 }
+
+.notification-badge.empty {
+  display: none;
+}
+
+.anim-bird {
+  animation: birdFly 14s ease-in-out infinite;
+}
+
+@keyframes birdFly {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(45px, -8px); }
+  50% { transform: translate(90px, 2px); }
+  75% { transform: translate(45px, 6px); }
+  100% { transform: translate(0, 0); }
+}
+
+.anim-bubble-pop {
+  animation: bubblePop 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+@keyframes bubblePop {
+  0%, 25%, 100% { opacity: 0; transform: scale(0.75) translateY(4px); }
+  35%, 65% { opacity: 1; transform: scale(1) translateY(0); }
+  75% { opacity: 0; transform: scale(0.85) translateY(-2px); }
+}
