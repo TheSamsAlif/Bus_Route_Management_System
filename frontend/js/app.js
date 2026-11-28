@@ -482,6 +482,189 @@ function renderRoutes(list, container) {
   c.innerHTML = list.map(renderRouteCardHtml).join('');
 }
 
+// ================ CARTOON TRANSIT ILLUSTRATION ================
+function renderTransitCartoonScene() {
+  return `
+  <section class="transit-scene-card" aria-label="Animated Dhaka Bus & Passengers Scene">
+    <svg class="transit-scene-svg" viewBox="0 0 920 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky Sun/Glow -->
+      <circle cx="820" cy="46" r="24" fill="#fbbf24" opacity="0.85"/>
+      <circle cx="820" cy="46" r="36" fill="#fbbf24" opacity="0.18"/>
+
+      <!-- Drifting Cartoon Clouds -->
+      <g class="anim-cloud-1" opacity="0.65">
+        <path d="M120 50 C120 38 134 32 145 37 C151 25 170 25 176 37 C188 35 198 44 196 54 L120 54 Z" fill="#94a3b8"/>
+      </g>
+      <g class="anim-cloud-2" opacity="0.5">
+        <path d="M560 40 C560 30 572 25 581 29 C586 19 603 19 608 29 C618 27 626 35 624 44 L560 44 Z" fill="#94a3b8"/>
+      </g>
+
+      <!-- Dhaka City Skyline Silhouette -->
+      <g opacity="0.22" fill="#64748b">
+        <rect x="28" y="88" width="38" height="72" rx="3"/>
+        <rect x="74" y="64" width="46" height="96" rx="3"/>
+        <rect x="130" y="96" width="34" height="64" rx="3"/>
+        <rect x="275" y="76" width="44" height="84" rx="3"/>
+        <rect x="328" y="54" width="52" height="106" rx="3"/>
+        <rect x="390" y="84" width="36" height="76" rx="3"/>
+        <rect x="590" y="72" width="48" height="88" rx="3"/>
+        <rect x="646" y="58" width="56" height="102" rx="3"/>
+        <rect x="712" y="90" width="40" height="70" rx="3"/>
+        <rect x="835" y="78" width="48" height="82" rx="3"/>
+      </g>
+
+      <!-- Swaying Trees -->
+      <g class="anim-tree-sway">
+        <rect x="196" y="128" width="7" height="32" rx="3" fill="#78350f"/>
+        <circle cx="199" cy="116" r="19" fill="#10b981"/>
+        <circle cx="187" cy="123" r="13" fill="#059669"/>
+        <circle cx="211" cy="123" r="13" fill="#059669"/>
+      </g>
+      <g class="anim-tree-sway" style="animation-delay:-1.5s">
+        <rect x="780" y="130" width="7" height="30" rx="3" fill="#78350f"/>
+        <circle cx="783" cy="118" r="18" fill="#10b981"/>
+        <circle cx="772" cy="125" r="12" fill="#059669"/>
+        <circle cx="794" cy="125" r="12" fill="#059669"/>
+      </g>
+
+      <!-- Bus Stop Shelter -->
+      <g>
+        <!-- Shelter Roof & Pillars -->
+        <rect x="448" y="92" width="112" height="8" rx="4" fill="#0ea5e9"/>
+        <rect x="456" y="100" width="5" height="60" fill="#64748b"/>
+        <rect x="546" y="100" width="5" height="60" fill="#64748b"/>
+        <!-- Glass Back Panel -->
+        <rect x="461" y="102" width="85" height="44" fill="#38bdf8" opacity="0.16"/>
+        <!-- Bench -->
+        <rect x="468" y="142" width="70" height="5" rx="2" fill="#f59e0b"/>
+        <rect x="474" y="147" width="4" height="13" fill="#64748b"/>
+        <rect x="528" y="147" width="4" height="13" fill="#64748b"/>
+        <!-- Bus Stop Sign Pole -->
+        <rect x="570" y="88" width="4" height="72" fill="#94a3b8"/>
+        <rect x="556" y="76" width="32" height="18" rx="4" fill="#10b981"/>
+        <text x="572" y="88" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" font-family="sans-serif">BUS</text>
+      </g>
+
+      <!-- Cartoon Person 1: Student with Backpack & Waving Arm -->
+      <g class="anim-person-1">
+        <!-- Backpack -->
+        <rect x="480" y="122" width="9" height="16" rx="4" fill="#f59e0b"/>
+        <!-- Legs -->
+        <rect x="487" y="142" width="4" height="18" rx="2" fill="#1e293b"/>
+        <rect x="493" y="142" width="4" height="18" rx="2" fill="#1e293b"/>
+        <!-- Torso -->
+        <rect x="485" y="121" width="14" height="22" rx="5" fill="#0ea5e9"/>
+        <!-- Waving Arm -->
+        <g class="anim-wave-arm">
+          <rect x="498" y="114" width="4" height="14" rx="2" fill="#fcd34d" transform="rotate(25 498 124)"/>
+        </g>
+        <!-- Head -->
+        <circle cx="492" cy="112" r="7.5" fill="#fcd34d"/>
+        <!-- Hair -->
+        <path d="M484 111 C484 103 500 103 500 111 C496 108 488 108 484 111 Z" fill="#1e293b"/>
+        <!-- Smile -->
+        <path d="M489 114 Q492 117 495 114" stroke="#1e293b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Cartoon Person 2: Commuter Lady -->
+      <g class="anim-person-2">
+        <!-- Legs -->
+        <rect x="515" y="144" width="4" height="16" rx="2" fill="#334155"/>
+        <rect x="521" y="144" width="4" height="16" rx="2" fill="#334155"/>
+        <!-- Dress / Kurta -->
+        <path d="M512 122 L528 122 L531 146 L509 146 Z" fill="#ec4899"/>
+        <!-- Handbag -->
+        <rect x="526" y="133" width="7" height="8" rx="2" fill="#fbbf24"/>
+        <!-- Head & Scarf -->
+        <circle cx="520" cy="113" r="7" fill="#fcd34d"/>
+        <path d="M513 113 C513 104 527 104 527 113 C527 119 525 122 520 122 C515 122 513 119 513 113 Z" fill="#14b8a6" opacity="0.85"/>
+        <circle cx="520" cy="113" r="5" fill="#fcd34d"/>
+      </g>
+
+      <!-- Cartoon Person 3: Walking Passenger -->
+      <g class="anim-person-3">
+        <rect x="380" y="142" width="4" height="18" rx="2" fill="#1e293b" transform="rotate(10 380 142)"/>
+        <rect x="386" y="142" width="4" height="18" rx="2" fill="#334155" transform="rotate(-10 386 142)"/>
+        <rect x="377" y="121" width="14" height="22" rx="5" fill="#10b981"/>
+        <circle cx="384" cy="112" r="7" fill="#fcd34d"/>
+        <path d="M377 110 C378 103 390 103 391 110 Z" fill="#0f172a"/>
+      </g>
+
+      <!-- Sidewalk & Road -->
+      <rect x="0" y="158" width="920" height="8" fill="#475569"/>
+      <rect x="0" y="166" width="920" height="49" fill="#1e293b"/>
+      <line x1="0" y1="191" x2="920" y2="191" stroke="#fbbf24" stroke-width="3" stroke-dasharray="24 24" class="anim-road-dash"/>
+
+      <!-- Animated Cartoon Bus -->
+      <g class="anim-bus-group">
+        <g class="anim-bus-body">
+          <!-- Shadow -->
+          <ellipse cx="115" cy="178" rx="108" ry="6" fill="#000000" opacity="0.28"/>
+
+          <!-- Headlight Glow -->
+          <polygon points="218,144 268,132 268,162 218,154" fill="#fde047" opacity="0.22"/>
+
+          <!-- Bus Main Body (Bangladesh Green & Red Accent) -->
+          <rect x="12" y="88" width="206" height="78" rx="14" fill="#10b981"/>
+          <!-- Roof AC Unit -->
+          <rect x="58" y="80" width="90" height="9" rx="4" fill="#cbd5e1"/>
+          <!-- Red Heritage Stripe -->
+          <rect x="12" y="136" width="206" height="10" fill="#ef4444"/>
+          <!-- Front Bumper -->
+          <rect x="206" y="150" width="16" height="12" rx="4" fill="#334155"/>
+          <rect x="8" y="150" width="12" height="12" rx="3" fill="#334155"/>
+
+          <!-- Bus Windows with Cartoon Passengers Inside -->
+          <rect x="24" y="98" width="32" height="28" rx="5" fill="#e0f2fe"/>
+          <circle cx="40" cy="115" r="5.5" fill="#fcd34d"/>
+          <path d="M33 126 C33 120 47 120 47 126 Z" fill="#6366f1"/>
+
+          <rect x="64" y="98" width="32" height="28" rx="5" fill="#e0f2fe"/>
+          <circle cx="80" cy="115" r="5.5" fill="#fcd34d"/>
+          <path d="M73 126 C73 120 87 120 87 126 Z" fill="#ec4899"/>
+
+          <rect x="104" y="98" width="32" height="28" rx="5" fill="#e0f2fe"/>
+          <circle cx="120" cy="115" r="5.5" fill="#fcd34d"/>
+          <path d="M113 126 C113 120 127 120 127 126 Z" fill="#0ea5e9"/>
+
+          <rect x="144" y="98" width="26" height="28" rx="5" fill="#e0f2fe"/>
+
+          <!-- Windshield & Driver -->
+          <path d="M178 96 L206 96 C212 96 216 102 216 110 L216 128 L178 128 Z" fill="#bae6fd"/>
+          <circle cx="195" cy="115" r="5.5" fill="#fcd34d"/>
+          <path d="M188 128 C188 121 202 121 202 128 Z" fill="#1e293b"/>
+
+          <!-- Destination LED Sign -->
+          <rect x="178" y="90" width="32" height="7" rx="2" fill="#0f172a"/>
+          <text x="194" y="95.5" text-anchor="middle" fill="#34d399" font-size="5" font-weight="bold" font-family="sans-serif">DHAKA</text>
+
+          <!-- Headlight & Taillight -->
+          <circle cx="215" cy="149" r="4.5" fill="#fef08a"/>
+          <rect x="11" y="144" width="4" height="8" rx="1" fill="#fca5a5"/>
+        </g>
+
+        <!-- Rotating Front & Rear Wheels -->
+        <g class="anim-wheel">
+          <circle cx="56" cy="166" r="15" fill="#0f172a"/>
+          <circle cx="56" cy="166" r="8" fill="#94a3b8"/>
+          <line x1="56" y1="158" x2="56" y2="174" stroke="#334155" stroke-width="2"/>
+          <line x1="48" y1="166" x2="64" y2="166" stroke="#334155" stroke-width="2"/>
+        </g>
+        <g class="anim-wheel">
+          <circle cx="174" cy="166" r="15" fill="#0f172a"/>
+          <circle cx="174" cy="166" r="8" fill="#94a3b8"/>
+          <line x1="174" y1="158" x2="174" y2="174" stroke="#334155" stroke-width="2"/>
+          <line x1="166" y1="166" x2="182" y2="166" stroke="#334155" stroke-width="2"/>
+        </g>
+      </g>
+    </svg>
+    <div class="scene-caption-bar">
+      <span><i class="fas fa-bus" style="color:var(--accent)"></i> ঢাকা সিটি ও আন্তঃজেলা স্মার্ট বাস নেটওয়ার্ক — রিয়েলটাইম রুট ও ভাড়া</span>
+      <span style="color:var(--accent);font-weight:700">শিক্ষার্থী ৫০% হাফ পাস সাপোর্টেড</span>
+    </div>
+  </section>`;
+}
+
 // ================ LANDING PAGE ================
 function showLanding() {
   cacheEl();
@@ -492,6 +675,8 @@ function showLanding() {
 
   el.main.innerHTML = `
   <div class="portal-wrapper">
+    ${renderTransitCartoonScene()}
+
     <section class="hero-split" id="search-anchor">
       <div>
         <div class="hero-badge">
